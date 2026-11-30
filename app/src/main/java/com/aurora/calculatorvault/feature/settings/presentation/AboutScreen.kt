@@ -15,6 +15,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withLink
 import com.aurora.calculatorvault.BuildConfig
 import com.aurora.calculatorvault.R
 import com.aurora.calculatorvault.core.designsystem.icon.VaultIcons
@@ -72,9 +78,38 @@ fun AboutScreen(
                     label = stringResource(R.string.settings_about_version),
                     value = stringResource(R.string.settings_about_version_value, BuildConfig.VERSION_NAME),
                 )
+                AboutFilingNumber()
             }
         }
     }
+}
+
+@Composable
+private fun AboutFilingNumber() {
+    val dark = useVaultDarkVisuals()
+    val colors = MaterialTheme.colorScheme
+    val label = stringResource(R.string.settings_about_filing_label)
+    val number = stringResource(R.string.settings_about_filing_number)
+    val linkColor = if (dark) VaultMainColors.Highlight else colors.primary
+
+    Text(
+        text = buildAnnotatedString {
+            append(label)
+            withLink(
+                LinkAnnotation.Url(
+                    url = "https://beian.miit.gov.cn/",
+                    styles = TextLinkStyles(
+                        style = SpanStyle(color = linkColor, textDecoration = TextDecoration.Underline),
+                    ),
+                ),
+            ) {
+                append(number)
+            }
+        },
+        modifier = Modifier.padding(vertical = AppSpacing.xs),
+        style = AppTextStyles.Caption,
+        color = if (dark) VaultMainColors.TextSecondary else colors.onSurfaceVariant,
+    )
 }
 
 @Composable

@@ -452,6 +452,8 @@
     <string name="settings_about_developer">开发者</string>
     <string name="settings_about_version">当前版本</string>
     <string name="settings_about_version_value">版本 %1$s</string>
+    <string name="settings_about_filing_label">APP 备案号：</string>
+    <string name="settings_about_filing_number" translatable="false">蜀ICP备2024083757号-30A</string>
     <string name="settings_contact_email">联系邮箱</string>
     <string name="contact_email">594841675@qq.com</string>
     <string name="contact_email_copied">邮箱已复制</string>
