@@ -226,7 +226,7 @@
     <string name="app_disguise_duplicate_message">系统桌面可能会创建另一个相同名称和图标的入口。</string>
     <string name="app_disguise_continue_add">继续添加</string>
     <string name="app_disguise_icon_launcher_note">实际图标形状和名称长度可能因手机桌面而略有不同。</string>
-    <string name="app_disguise_entry_safe_note">快捷入口只会打开应用加密计算器。本阶段不会直接启动目标应用。</string>
+    <string name="app_disguise_entry_safe_note">桌面自定义入口在验证隐私密码后可打开目标应用；不会修改、隐藏或删除原应用。</string>
     <string name="app_disguise_finish">完成</string>
     <string name="app_lock_subtitle">为指定应用增加密码验证</string>
     <string name="app_lock_protect_title">保护指定应用</string>

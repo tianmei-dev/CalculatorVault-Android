@@ -151,7 +151,8 @@ android {
             buildConfigField("boolean", "PAYMENT_TEST_KIND_ALLOWED", "false")
             buildConfigField("String", "PAYMENT_CASHIER_HOSTS", cashierHosts("RELEASE_PAYMENT_CASHIER_HOSTS"))
             manifestPlaceholders["accountCleartext"] = "false"
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
