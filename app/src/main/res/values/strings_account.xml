@@ -21,6 +21,9 @@
     <string name="account_delete_failed">账号注销失败，请稍后重试</string>
     <string name="account_trial_active">免费试用中</string>
     <string name="account_trial_remaining">剩余%1$d天%2$d小时</string>
+    <string name="account_trial_ended">免费试用已结束</string>
+    <string name="account_trial_ended_detail">开通VIP，继续使用会员功能</string>
+    <string name="device_trial_hint_bar">免费试用中 · 剩余%1$d天%2$d小时</string>
     <string name="account_vip_inactive">未开通VIP</string>
     <string name="account_trial_expired_description">开通会员，继续使用高级保护功能</string>
     <string name="account_open_vip">开通VIP</string>

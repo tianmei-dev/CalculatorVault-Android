@@ -99,6 +99,8 @@ import com.aurora.calculatorvault.feature.privatemedia.domain.SystemMediaRemoval
 import com.aurora.calculatorvault.feature.privatemedia.domain.VaultAlbumSummary
 import com.aurora.calculatorvault.feature.privatemedia.domain.VaultMediaType
 import com.aurora.calculatorvault.feature.privatemedia.domain.VaultMediaWithFile
+import com.aurora.calculatorvault.app.CalculatorVaultApp
+import com.aurora.calculatorvault.ui.component.DeviceTrialHintBar
 import com.aurora.calculatorvault.ui.component.VaultCard
 import com.aurora.calculatorvault.ui.component.VaultMainColors
 import com.aurora.calculatorvault.ui.component.VaultMainGlyph
@@ -665,6 +667,9 @@ private fun AlbumHomeContent(
     onRenameAlbum: (VaultAlbumSummary) -> Unit,
     onDeleteAlbum: (VaultAlbumSummary) -> Unit,
 ) {
+    val context = LocalContext.current
+    val entitlement by (context.applicationContext as CalculatorVaultApp)
+        .entitlementRepository.state.collectAsState()
     val reportGuideTarget by rememberUpdatedState(onGuideTargetBoundsChanged)
     DisposableEffect(Unit) {
         onDispose { reportGuideTarget(Rect.Zero) }
@@ -684,6 +689,7 @@ private fun AlbumHomeContent(
             title = stringResource(R.string.tab_private_media),
             description = stringResource(R.string.private_media_folder_home_description),
         )
+        DeviceTrialHintBar(entitlement = entitlement)
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),

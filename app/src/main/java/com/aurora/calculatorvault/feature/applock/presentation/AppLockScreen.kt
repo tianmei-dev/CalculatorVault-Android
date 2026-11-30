@@ -61,6 +61,7 @@ import com.aurora.calculatorvault.feature.applock.domain.UsageAccessPermissionHe
 import com.aurora.calculatorvault.feature.hiddenapp.data.AppIconProvider
 import com.aurora.calculatorvault.feature.hiddenapp.presentation.HiddenAppSearchField
 import com.aurora.calculatorvault.feature.hiddenapp.presentation.VaultInstalledAppIcon
+import com.aurora.calculatorvault.ui.component.DeviceTrialHintBar
 import com.aurora.calculatorvault.ui.component.VaultEmptyState
 import com.aurora.calculatorvault.ui.component.VaultLoadingIndicator
 import com.aurora.calculatorvault.ui.component.VaultMainColors
@@ -84,6 +85,8 @@ fun AppLockScreen(
     val state by viewModel.uiState.collectAsState()
     val notificationState by viewModel.notificationState.collectAsState()
     val context = androidx.compose.ui.platform.LocalContext.current
+    val entitlement by (context.applicationContext as CalculatorVaultApp)
+        .entitlementRepository.state.collectAsState()
     val notificationWarning = stringResource(R.string.app_lock_notification_unavailable)
     val notificationSettingsFailed = stringResource(R.string.app_lock_notification_settings_failed)
     val notificationLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
@@ -145,6 +148,11 @@ fun AppLockScreen(
                 description = stringResource(R.string.app_lock_formal_subtitle),
                 modifier = Modifier.padding(bottom = AppSpacing.xxs),
             )
+        }
+        if (entitlement.source is com.aurora.calculatorvault.feature.entitlement.domain.EntitlementSource.DeviceTrial) {
+            item {
+                DeviceTrialHintBar(entitlement = entitlement)
+            }
         }
         item {
             val reportGuideTarget by rememberUpdatedState(onGuideTargetBoundsChanged)

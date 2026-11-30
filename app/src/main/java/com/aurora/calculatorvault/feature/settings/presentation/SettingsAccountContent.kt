@@ -20,6 +20,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -27,6 +28,7 @@ import com.aurora.calculatorvault.R
 import com.aurora.calculatorvault.core.designsystem.typography.AppTextStyles
 import com.aurora.calculatorvault.ui.component.VaultDialog
 import com.aurora.calculatorvault.ui.component.VaultMainColors
+import com.aurora.calculatorvault.ui.component.useVaultDarkVisuals
 import com.aurora.calculatorvault.ui.component.vaultMainPanel
 
 @Composable
@@ -72,10 +74,14 @@ internal fun SettingsAccountContent(
     }
     val membership = membershipText(state)
     val adminActive = state.visibleMembership is MembershipStatus.AdminFullAccess
+    val trialEnded = state.visibleMembership is MembershipStatus.TrialExpired
+    val darkVisuals = useVaultDarkVisuals()
+    val trialEndedTitleColor = if (darkVisuals) Color(0xFFFFB969) else Color(0xFFC47A28)
     // Presentation only: consume the already selected visible membership and existing duration text.
     val title = when (val status = state.visibleMembership) {
         MembershipStatus.AdminFullAccess -> R.string.account_vip_permanent
-        MembershipStatus.NotSubscribed, MembershipStatus.TrialExpired -> R.string.account_open_vip
+        MembershipStatus.TrialExpired -> R.string.account_trial_ended
+        MembershipStatus.NotSubscribed -> R.string.account_open_vip
         is MembershipStatus.VipActive -> when (status.planType) {
             com.aurora.calculatorvault.feature.membership.domain.VipPlan.Monthly -> R.string.settings_membership_monthly
             com.aurora.calculatorvault.feature.membership.domain.VipPlan.Annual -> R.string.settings_membership_annual
@@ -86,11 +92,12 @@ internal fun SettingsAccountContent(
     }
     val detail = when {
         adminActive -> null
-        state.visibleMembership == MembershipStatus.NotSubscribed ||
-            state.visibleMembership == MembershipStatus.TrialExpired ->
+        trialEnded -> stringResource(R.string.account_trial_ended_detail)
+        state.visibleMembership == MembershipStatus.NotSubscribed ->
             stringResource(R.string.settings_membership_free_detail)
         else -> stringResource(membership.subtitle, *membership.arguments.toTypedArray())
     }
+    val statusTitleColor = if (trialEnded) trialEndedTitleColor else VaultMainColors.Highlight
     Row(
         modifier = Modifier.fillMaxWidth().testTag("settings_membership").vaultMainPanel(emphasized = true)
             .then(if (adminActive) Modifier else Modifier.clickable(onClick = onVipMembership))
@@ -105,7 +112,7 @@ internal fun SettingsAccountContent(
                 style = AppTextStyles.CardTitle,
                 color = VaultMainColors.TextPrimary,
             )
-            Text(stringResource(title), style = AppTextStyles.CardTitle, color = VaultMainColors.Highlight)
+            Text(stringResource(title), style = AppTextStyles.CardTitle, color = statusTitleColor)
             detail?.let {
                 Text(it, style = AppTextStyles.BodySecondary, color = VaultMainColors.TextSecondary)
             }
